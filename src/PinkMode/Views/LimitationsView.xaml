@@ -1,0 +1,45 @@
+<UserControl x:Class="PinkMode.Views.LimitationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,6,12">
+            <TextBlock Text="Windows 11 Compatibility &amp; Help" FontFamily="Georgia" FontStyle="Italic" FontSize="25" FontWeight="Bold" />
+            <TextBlock Text="PinkMode only switches settings that Windows exposes reliably without risky hacks or system-file edits."
+                       FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,14" />
+
+            <ItemsControl ItemsSource="{Binding Limitations}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource LuxuryCard}" Padding="16,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,4">
+                                    <Border DockPanel.Dock="Right" CornerRadius="8" Padding="10,3"
+                                            Background="{Binding Level, Converter={StaticResource SupportBgBrush}}">
+                                        <TextBlock Text="{Binding LevelText}" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{Binding Level, Converter={StaticResource SupportFgBrush}}" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Feature}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding Summary}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,3" />
+                                <TextBlock Text="{Binding Details}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Safe Uninstall Guide -->
+            <Border Style="{StaticResource LuxuryCard}" Margin="0,6,0,0" BorderBrush="{StaticResource BorderPinkBrush}">
+                <StackPanel>
+                    <TextBlock Text="Safe Uninstall Procedure" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,0,6" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.2" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="20">
+                        1. Switch back to Pink Mode (or click 'Restore Original Windows Appearance' in Backups &amp; Recovery).&#x0a;
+                        2. If enabled, uncheck 'Launch PinkMode when Windows starts' in Settings and click Save.&#x0a;
+                        3. Close PinkMode and delete PinkMode.exe.&#x0a;
+                        4. Your personal wallpapers, custom icons, Rainmeter skins, HWiNFO configs, Chrome theme, and %USERPROFILE%\PinkMode\ backups stay completely intact.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,309 @@
+<UserControl x:Class="PinkMode.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <!-- Sticky Header with Save Button -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <Button DockPanel.Dock="Right" Style="{StaticResource PinkPrimaryButton}" Command="{Binding SaveSettingsCommand}" Padding="20,9" FontSize="13">
+                <TextBlock Text="Save Settings" />
+            </Button>
+            <StackPanel>
+                <TextBlock Text="Settings &amp; Detection" FontFamily="Georgia" FontStyle="Italic" FontSize="25" FontWeight="Bold" />
+                <TextBlock Text="Choose wallpapers, Rainmeter skins, hidden shortcuts, appearance options, and startup preferences."
+                           FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,16">
+
+                <!-- 1. Wallpapers -->
+                <Border Style="{StaticResource LuxuryCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="1. Wallpapers" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Pink Wallpaper -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Pink Mode Wallpaper" FontWeight="SemiBold" FontSize="12.5" Margin="0,0,0,5" />
+                                <Border Height="118" CornerRadius="10" Background="#14050C" BorderBrush="{StaticResource BorderPinkBrush}" BorderThickness="1" Margin="0,0,0,8" ClipToBounds="True">
+                                    <Grid>
+                                        <TextBlock Text="No wallpaper selected" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding Config.PinkWallpaperPath, Converter={StaticResource PathToBitmap}}" Stretch="UniformToFill" />
+                                    </Grid>
+                                </Border>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Browse..." Command="{Binding BrowsePinkWallpaperCommand}" Margin="8,0,0,0" />
+                                    <TextBox Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.PinkWallpaperPath, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                            </StackPanel>
+
+                            <!-- Work Wallpaper -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Work Mode Wallpaper" FontWeight="SemiBold" FontSize="12.5" Margin="0,0,0,5" />
+                                <Border Height="118" CornerRadius="10" Background="#111722" BorderBrush="#334660" BorderThickness="1" Margin="0,0,0,8" ClipToBounds="True">
+                                    <Grid>
+                                        <TextBlock Text="No wallpaper selected" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding Config.WorkWallpaperPath, Converter={StaticResource PathToBitmap}}" Stretch="UniformToFill" />
+                                    </Grid>
+                                </Border>
+                                <DockPanel Margin="0,0,0,6">
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Browse..." Command="{Binding BrowseWorkWallpaperCommand}" Margin="8,0,0,0" />
+                                    <TextBox Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.WorkWallpaperPath, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                                <Button Style="{StaticResource GhostButton}" Content="Generate Clean Neutral 1920×1080 Wallpaper"
+                                        Command="{Binding GenerateWorkWallpaperCommand}" HorizontalAlignment="Left" Padding="12,5" FontSize="11.5" />
+                            </StackPanel>
+                        </Grid>
+
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" Margin="0,12,0,0"
+                                  IsChecked="{Binding Config.ControlWallpaperEngine}"
+                                  Content="Pause Wallpaper Engine in Work Mode &amp; resume in Pink Mode (optional CLI control)" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Rainmeter Detection & Skin Selection -->
+                <Border Style="{StaticResource LuxuryCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Auto-Detect Rainmeter" Command="{Binding DetectRainmeterCommand}" />
+                            <TextBlock Text="2. Rainmeter Integration (Non-Destructive)" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.ManageRainmeter}"
+                                  Content="Manage Rainmeter widgets during mode switches (never edits .ini or HWiNFO configs)" />
+
+                        <Grid Margin="0,8,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Rainmeter.exe" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.RainmeterExePath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+                            <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseRainmeterExeCommand}" Margin="8,4,0,4" />
+
+                            <TextBlock Grid.Row="1" Text="Rainmeter.ini" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.RainmeterIniPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+                            <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseRainmeterIniCommand}" Margin="8,4,0,4" />
+
+                            <TextBlock Grid.Row="2" Text="Skins Folder" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.RainmeterSkinsDirectory, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+                            <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseRainmeterSkinsCommand}" Margin="8,4,0,4" />
+
+                            <TextBlock Grid.Row="3" Text="Switching Strategy" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6" />
+                            <ComboBox Grid.Row="3" Grid.Column="1" Style="{StaticResource LuxuryComboBox}" ItemsSource="{Binding RainmeterStrategies}" SelectedItem="{Binding Config.RainmeterStrategy}" Margin="0,6" Width="240" HorizontalAlignment="Left" />
+                        </Grid>
+
+                        <TextBlock Text="HideShow = keeps widgets loaded &amp; positions/HWiNFO intact (recommended).  UnloadLoad = !DeactivateConfig / !ActivateConfig.  StopStart = !Quit &amp; relaunch Rainmeter."
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,2,0,8" />
+
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.ManageAllActiveSkins}"
+                                  Content="Automatically manage all currently active skins (recommended)" />
+
+                        <Border Background="#15050D" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,8,0,0" MaxHeight="180">
+                            <Grid>
+                                <TextBlock Text="Click 'Auto-Detect Rainmeter' to inspect installed skins."
+                                           FontSize="12" Foreground="{StaticResource TextMutedBrush}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DetectedSkins.Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding DetectedSkins}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,3">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="120" />
+                                                        <ColumnDefinition Width="120" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding ConfigName}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    <CheckBox Grid.Column="1" Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding ShowInPink}" Content="Show Pink" FontSize="11.5" />
+                                                    <CheckBox Grid.Column="2" Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding HideInWork}" Content="Hide Work" FontSize="11.5" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. Desktop Icons & Shortcuts -->
+                <Border Style="{StaticResource LuxuryCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Refresh Desktop" Command="{Binding RefreshShortcutsCommand}" />
+                            <TextBlock Text="3. Desktop Icons &amp; Shortcuts" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.HideAllDesktopIconsInWorkMode}"
+                                  Content="Hide all desktop icons in Work Mode (uses documented SHGetSetSettings API)" />
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.HideSelectedShortcutsInWorkMode}"
+                                  Content="Hide selected shortcuts below in Work Mode (reversible Hidden flag on .lnk/.url only — never moves/deletes)" />
+
+                        <Border Background="#15050D" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,8,0,10" MaxHeight="150">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding DesktopShortcuts}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding HideInWorkMode}" Content="{Binding FileName}" FontSize="12" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Custom Icon Directories for Backup -->
+                        <DockPanel Margin="0,4,0,6">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="+ Add Folder" Command="{Binding AddIconDirectoryCommand}" Padding="12,5" />
+                            <TextBlock Text="Custom Icon Folders (safely backed up, never deleted):" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding CustomIconDirectories}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Remove"
+                                                Command="{Binding DataContext.RemoveIconDirectoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" Padding="9,3" FontSize="11" Margin="8,0,0,0" />
+                                        <TextBlock Text="{Binding}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Optional CLSID This PC & Recycle Bin icons -->
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" Margin="0,12,0,2"
+                                  IsChecked="{Binding Config.ApplyCustomSystemIcons}"
+                                  Content="Apply custom This PC &amp; Recycle Bin icons in Pink Mode (auto-restores original Windows icons in Work Mode)" />
+                        <TextBlock Text="Tip: leave Work Mode icons blank — PinkMode automatically restores your original Windows icons from the baseline backup."
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="22,0,0,4"
+                                   Visibility="{Binding Config.ApplyCustomSystemIcons, Converter={StaticResource BoolToVis}}" />
+                        <Grid Visibility="{Binding Config.ApplyCustomSystemIcons, Converter={StaticResource BoolToVis}}" Margin="20,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="155" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="This PC (.ico)" VerticalAlignment="Center" FontSize="12" Margin="0,3" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.PinkThisPcIconPath}" Margin="0,3" />
+                            <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseThisPcIconCommand}" Margin="8,3,0,3" />
+
+                            <TextBlock Grid.Row="1" Text="Recycle Bin Empty" VerticalAlignment="Center" FontSize="12" Margin="0,3" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.PinkRecycleBinEmptyIconPath}" Margin="0,3" />
+                            <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseRecycleEmptyIconCommand}" Margin="8,3,0,3" />
+
+                            <TextBlock Grid.Row="2" Text="Recycle Bin Full" VerticalAlignment="Center" FontSize="12" Margin="0,3" />
+                            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.PinkRecycleBinFullIconPath}" Margin="0,3" />
+                            <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource GhostButton}" Content="Browse" Command="{Binding BrowseRecycleFullIconCommand}" Margin="8,3,0,3" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. Windows Appearance Settings -->
+                <Border Style="{StaticResource LuxuryCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="4. Windows Appearance" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,0,8" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.ApplyThemeMode}" Content="Switch Windows Light/Dark mode" />
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.PinkUseDarkMode}" Content="Pink Mode uses Dark theme" Margin="22,2,0,2" />
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.WorkUseDarkMode}" Content="Work Mode uses Dark theme" Margin="22,2,0,2" />
+                                <TextBlock Text="Uncheck for visible Light Mode in Work Mode." FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" Margin="44,0,0,2" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.ApplyTransparency}" Content="Switch transparency effects" />
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.PinkEnableTransparency}" Content="Pink Mode enables transparency" Margin="22,2,0,2" />
+                                <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.WorkEnableTransparency}" Content="Work Mode enables transparency" Margin="22,2,0,2" />
+                            </StackPanel>
+                        </Grid>
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" Margin="0,10,0,2"
+                                  IsChecked="{Binding Config.ApplyTaskbarAccent}"
+                                  Content="Toggle Windows taskbar accent tint (Partially Supported — Win11 ignores in Light Mode)" />
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}"
+                                  IsChecked="{Binding Config.ApplyCursorScheme}"
+                                  Content="Restore backed-up mouse cursor scheme when configured (Partially Supported, opt-in)" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 5. Startup, App Accent & Backup Directory -->
+                <Border Style="{StaticResource LuxuryCard}">
+                    <StackPanel>
+                        <TextBlock Text="5. Startup, App Accent &amp; Storage" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentSoftBrush}" Margin="0,0,0,10" />
+
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.LaunchWithWindows}"
+                                  Content="Launch PinkMode when Windows starts (does NOT auto-switch unless selected below)" />
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.ConfirmBeforeSwitching}"
+                                  Content="Ask for confirmation before every mode switch" />
+                        <CheckBox Style="{StaticResource LuxuryCheckBox}" IsChecked="{Binding Config.AutoBackupBeforeEverySwitch}"
+                                  Content="Automatically create a rollback backup before every switch (strongly recommended)" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
+                            <TextBlock Text="On Windows startup:" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,12,0" />
+                            <ComboBox Style="{StaticResource LuxuryComboBox}" ItemsSource="{Binding StartupRestoreModes}" SelectedItem="{Binding Config.StartupRestoreMode}" Width="210" />
+                        </StackPanel>
+
+                        <TextBlock Text="Application Accent Color" FontWeight="SemiBold" FontSize="12.5" Margin="0,6,0,6" />
+                        <ItemsControl ItemsSource="{Binding AccentPresets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.SelectAccentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Padding="10,6">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="12" Height="12" Fill="{Binding Hex}" Margin="0,0,7,0" Stroke="White" StrokeThickness="0.6" />
+                                            <TextBlock Text="{Binding Name}" FontSize="11.5" />
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Backup &amp; Configuration Directory" FontWeight="SemiBold" FontSize="12.5" Margin="0,10,0,5" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Change..." Command="{Binding BrowseBackupDirectoryCommand}" Margin="8,0,0,0" />
+                            <TextBox Style="{StaticResource LuxuryTextBox}" Text="{Binding BackupRootPath, Mode=OneWay}" IsReadOnly="True" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

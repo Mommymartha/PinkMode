@@ -1,0 +1,24 @@
+# Build outputs
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+*_wpftmp.csproj
+
+# Visual Studio / Editor files
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.cache
+.vscode/
+
+# Temporary & log files
+*.tmp
+*.bak_tmp
+*.log
+*.corrupt-*
+
+# Keep standalone release executable in dist/
+# (Uncomment the line below if you prefer not to track PinkMode.exe in git)
+# dist/PinkMode.exe
