@@ -469,6 +469,37 @@ namespace PinkMode.Services
                     {
                         extraWarnings.Add(err);
                     }
+
+                    // Also apply/restore coordinated pink desktop shortcut icons reversibly!
+                    try
+                    {
+                        var shortcutIconSvc = new ShortcutIconThemeService(_directories, _logger, _appearance);
+                        string scMsg;
+                        if (targetMode == DesktopMode.Pink)
+                        {
+                            string iconFolder = Path.Combine(_directories.IconsDirectory, "Defaults");
+                            if (!string.IsNullOrWhiteSpace(thisPc) && File.Exists(thisPc))
+                            {
+                                iconFolder = Path.GetDirectoryName(thisPc);
+                            }
+                            else if (config.CustomIconDirectories != null && config.CustomIconDirectories.Count > 0 && Directory.Exists(config.CustomIconDirectories[0]))
+                            {
+                                iconFolder = config.CustomIconDirectories[0];
+                            }
+
+                            int appliedSc = shortcutIconSvc.ApplyMatchingPinkIcons(iconFolder, out scMsg);
+                            if (appliedSc > 0) extraNotes.Add("Pink shortcut icons applied (" + appliedSc + ")");
+                        }
+                        else
+                        {
+                            int restoredSc = shortcutIconSvc.RestoreOriginalIcons(out scMsg);
+                            if (restoredSc > 0) extraNotes.Add("Original shortcut icons restored (" + restoredSc + ")");
+                        }
+                    }
+                    catch (Exception scEx)
+                    {
+                        extraWarnings.Add("Shortcut icon sync warning: " + scEx.Message);
+                    }
                 }
 
                 if (extraWarnings.Count > 0)
@@ -650,6 +681,13 @@ namespace PinkMode.Services
                 {
                     iconWarns.Add(err);
                 }
+                try
+                {
+                    var shortcutIconSvc = new ShortcutIconThemeService(_directories, _logger, _appearance);
+                    string scMsg;
+                    shortcutIconSvc.RestoreOriginalIcons(out scMsg);
+                }
+                catch { }
             }
             if (iconWarns.Count > 0)
             {

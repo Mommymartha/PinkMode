@@ -27,6 +27,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="PresentationFramework" />
@@ -45,6 +46,7 @@
     <Compile Include="..\..\src\PinkMode\Helpers\HashHelper.cs" />
     <Compile Include="..\..\src\PinkMode\Helpers\PathValidator.cs" />
     <Compile Include="..\..\src\PinkMode\Helpers\NeutralWallpaperGenerator.cs" />
+    <Compile Include="..\..\src\PinkMode\Helpers\DefaultAssetsExtractor.cs" />
     <Compile Include="..\..\src\PinkMode\Services\Interfaces.cs" />
     <Compile Include="..\..\src\PinkMode\Services\LoggerService.cs" />
     <Compile Include="..\..\src\PinkMode\Services\DirectoryService.cs" />
@@ -52,6 +54,7 @@
     <Compile Include="..\..\src\PinkMode\Services\WindowsInterop.cs" />
     <Compile Include="..\..\src\PinkMode\Services\SystemAppearanceService.cs" />
     <Compile Include="..\..\src\PinkMode\Services\RainmeterService.cs" />
+    <Compile Include="..\..\src\PinkMode\Services\ShortcutIconThemeService.cs" />
     <Compile Include="..\..\src\PinkMode\Services\PinkPrincessStudioService.cs" />
     <Compile Include="..\..\src\PinkMode\Services\BackupService.cs" />
     <Compile Include="..\..\src\PinkMode\Services\SwitchingEngine.cs" />

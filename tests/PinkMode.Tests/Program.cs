@@ -280,6 +280,7 @@ namespace PinkMode.Tests
                 RunTest("20. Work Mode (UnloadLoad) deactivates all skins & quits Rainmeter", () => TestWorkModeUnloadsAllAndQuits(testRoot));
                 RunTest("21. Session mode resets to Normal Mode after simulated reboot", () => TestSessionResetAfterReboot(testRoot));
                 RunTest("22. Pink Mode loads complete CherryLuxury layout & clears illustro", () => TestPinkModeLoadsCherryLuxuryCleanly(testRoot));
+                RunTest("23. Bundled Pink default wallpaper & 16 icons exist and are complete", () => TestBundledDefaultAssetsExist());
             }
             finally
             {
@@ -834,6 +835,23 @@ namespace PinkMode.Tests
                 "Must activate complete CherryLuxury layout");
             Assert(h.Rainmeter.ExecutedActions.Any(a => a.StartsWith("SHOW:") && a.Contains("CherryLuxury\\Clock")),
                 "Must show CherryLuxury widgets");
+        }
+
+        private static void TestBundledDefaultAssetsExist()
+        {
+            // Locate repo root relative to test binary (tests\PinkMode.Tests\bin\Release\)
+            string repoRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", ".."));
+            string defaultWp = Path.Combine(repoRoot, "src", "PinkMode", "Assets", DefaultAssetsExtractor.DefaultPinkWallpaperFileName);
+            Assert(File.Exists(defaultWp), "Bundled default Pink wallpaper missing: " + defaultWp);
+            Assert(new FileInfo(defaultWp).Length > 50000, "Bundled default Pink wallpaper looks empty");
+
+            string iconsDir = Path.Combine(repoRoot, "src", "PinkMode", "Assets", "Icons");
+            foreach (string iconName in DefaultAssetsExtractor.DefaultIconFileNames)
+            {
+                string iconPath = Path.Combine(iconsDir, iconName);
+                Assert(File.Exists(iconPath), "Missing bundled pink icon: " + iconName);
+                Assert(new FileInfo(iconPath).Length > 10000, "Icon file looks corrupted/empty: " + iconName);
+            }
         }
     }
 }

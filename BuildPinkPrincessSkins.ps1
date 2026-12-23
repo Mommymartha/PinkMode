@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$SkinsRoot = (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Rainmeter\Skins\PinkPrincess"),
     [string]$PinkModeExePath = (Join-Path $PSScriptRoot "dist\PinkMode.exe")
 )

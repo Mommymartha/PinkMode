@@ -355,6 +355,8 @@ namespace PinkMode.ViewModels
         public ICommand SaveSettingsCommand { get; }
         public ICommand DetectRainmeterCommand { get; }
         public ICommand BrowsePinkWallpaperCommand { get; }
+        public ICommand UseDefaultPinkWallpaperCommand { get; }
+        public ICommand UseDefaultPinkIconsCommand { get; }
         public ICommand BrowseWorkWallpaperCommand { get; }
         public ICommand GenerateWorkWallpaperCommand { get; }
         public ICommand BrowseRainmeterExeCommand { get; }
@@ -402,6 +404,24 @@ namespace PinkMode.ViewModels
             _logger = new LoggerService(_directories.LogsDirectory);
             _configService = new ConfigService(_directories, _logger);
             _config = _configService.LoadConfig();
+
+            // Extract bundled default Pink Mode wallpaper & 16 coordinated pink icons (never overwrites user files!)
+            try
+            {
+                if (DefaultAssetsExtractor.ApplyDefaultPinkSettingsIfUnset(_config, _directories))
+                {
+                    _configService.SaveConfig(_config);
+                }
+                string defaultsIconsDir = Path.Combine(_directories.IconsDirectory, "Defaults");
+                if (string.IsNullOrWhiteSpace(_pinkIconsFolderInput) || !Directory.Exists(_pinkIconsFolderInput))
+                {
+                    _pinkIconsFolderInput = defaultsIconsDir;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Warn("Defaults", "Could not extract bundled default assets: " + ex.Message);
+            }
 
             // Support custom backup root if saved in config
             if (!string.IsNullOrWhiteSpace(_config.BackupRootDirectory) &&
@@ -484,6 +504,48 @@ namespace PinkMode.ViewModels
             SaveSettingsCommand = new RelayCommand(SaveSettings);
             DetectRainmeterCommand = new RelayCommand(() => DetectRainmeter(true));
             BrowsePinkWallpaperCommand = new RelayCommand(() => BrowseWallpaper(true));
+            UseDefaultPinkWallpaperCommand = new RelayCommand(() =>
+            {
+                try
+                {
+                    string path = DefaultAssetsExtractor.EnsureDefaultPinkWallpaper(_directories.WallpapersDirectory, overwrite: false);
+                    if (File.Exists(path))
+                    {
+                        _config.PinkWallpaperPath = path;
+                        OnPropertyChanged(nameof(Config));
+                        _configService.SaveConfig(_config);
+                        ShowToast("Set Pink Mode wallpaper to the bundled luxury default.", false);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ShowToast("Could not set default Pink wallpaper: " + ex.Message, true);
+                }
+            });
+            UseDefaultPinkIconsCommand = new RelayCommand(() =>
+            {
+                try
+                {
+                    string defaultsDir = DefaultAssetsExtractor.EnsureDefaultPinkIcons(_directories.IconsDirectory, overwrite: false);
+                    _config.PinkThisPcIconPath = Path.Combine(defaultsDir, "This_PC.ico");
+                    _config.PinkRecycleBinEmptyIconPath = Path.Combine(defaultsDir, "Recycle_Bin_Empty.ico");
+                    _config.PinkRecycleBinFullIconPath = Path.Combine(defaultsDir, "Recycle_Bin_Full.ico");
+                    _config.ApplyCustomSystemIcons = true;
+                    PinkIconsFolderInput = defaultsDir;
+                    if (!CustomIconDirectories.Contains(defaultsDir, StringComparer.OrdinalIgnoreCase))
+                    {
+                        CustomIconDirectories.Add(defaultsDir);
+                    }
+                    SyncUiSelectionsIntoConfig();
+                    OnPropertyChanged(nameof(Config));
+                    _configService.SaveConfig(_config);
+                    ShowToast("Loaded bundled pink icon pack (Work/Normal Mode restores original Windows icons automatically).", false);
+                }
+                catch (Exception ex)
+                {
+                    ShowToast("Could not load default pink icons: " + ex.Message, true);
+                }
+            });
             BrowseWorkWallpaperCommand = new RelayCommand(() => BrowseWallpaper(false));
             GenerateWorkWallpaperCommand = new RelayCommand(GenerateNeutralWallpaper);
             BrowseRainmeterExeCommand = new RelayCommand(BrowseRainmeterExe);

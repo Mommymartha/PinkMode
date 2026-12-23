@@ -10,6 +10,7 @@
 ## Key Features
 
 - **Luxury dark burgundy & glossy pink WPF interface** with rounded cards, subtle shadows, custom vector bow/heart/diamond icons, live accent-color presets, and zero external runtime dependencies.
+- **Bundled default Pink Mode wallpaper & 16 coordinated `.ico` icons** embedded directly inside `PinkMode.exe` (extracted safely into `%USERPROFILE%\PinkMode\` on first run without overwriting your files). Switching back to **Normal / Work Mode** automatically restores your original Windows `This PC`, `Recycle Bin`, and matched `.lnk` shortcut icons.
 - **One-click switching engine** with step-by-step live verification, pre-switch rollback backups, and automatic rollback if a critical step fails halfway through.
 - **Non-destructive Rainmeter integration:**
   - Auto-detects `Rainmeter.exe`, `Rainmeter.ini`, and your `Skins` folder (or lets you select them manually).

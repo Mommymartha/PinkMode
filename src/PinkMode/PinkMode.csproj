@@ -137,6 +137,7 @@
     <Compile Include="Helpers\HashHelper.cs" />
     <Compile Include="Helpers\PathValidator.cs" />
     <Compile Include="Helpers\NeutralWallpaperGenerator.cs" />
+    <Compile Include="Helpers\DefaultAssetsExtractor.cs" />
     <Compile Include="Helpers\Converters.cs" />
     <Compile Include="Services\Interfaces.cs" />
     <Compile Include="Services\LoggerService.cs" />
@@ -158,6 +159,23 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\pinkmode.ico" />
+    <EmbeddedResource Include="Assets\PinkMode_Default.jpg" />
+    <EmbeddedResource Include="Assets\Icons\Chrome.ico" />
+    <EmbeddedResource Include="Assets\Icons\Control_Panel.ico" />
+    <EmbeddedResource Include="Assets\Icons\Discord.ico" />
+    <EmbeddedResource Include="Assets\Icons\Documents.ico" />
+    <EmbeddedResource Include="Assets\Icons\Downloads.ico" />
+    <EmbeddedResource Include="Assets\Icons\Folder_General.ico" />
+    <EmbeddedResource Include="Assets\Icons\Music.ico" />
+    <EmbeddedResource Include="Assets\Icons\Network.ico" />
+    <EmbeddedResource Include="Assets\Icons\Pictures.ico" />
+    <EmbeddedResource Include="Assets\Icons\Recycle_Bin_Empty.ico" />
+    <EmbeddedResource Include="Assets\Icons\Recycle_Bin_Full.ico" />
+    <EmbeddedResource Include="Assets\Icons\Spotify.ico" />
+    <EmbeddedResource Include="Assets\Icons\This_PC.ico" />
+    <EmbeddedResource Include="Assets\Icons\User_Files.ico" />
+    <EmbeddedResource Include="Assets\Icons\Videos.ico" />
+    <EmbeddedResource Include="Assets\Icons\VS_Code.ico" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.manifest" />

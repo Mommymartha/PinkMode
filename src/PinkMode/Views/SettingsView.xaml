@@ -38,10 +38,12 @@
                                         <Image Source="{Binding Config.PinkWallpaperPath, Converter={StaticResource PathToBitmap}}" Stretch="UniformToFill" />
                                     </Grid>
                                 </Border>
-                                <DockPanel>
+                                <DockPanel Margin="0,0,0,6">
                                     <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Browse..." Command="{Binding BrowsePinkWallpaperCommand}" Margin="8,0,0,0" />
                                     <TextBox Style="{StaticResource LuxuryTextBox}" Text="{Binding Config.PinkWallpaperPath, UpdateSourceTrigger=PropertyChanged}" />
                                 </DockPanel>
+                                <Button Style="{StaticResource GhostButton}" Content="Use Default Pink Wallpaper"
+                                        Command="{Binding UseDefaultPinkWallpaperCommand}" HorizontalAlignment="Left" Padding="12,5" FontSize="11.5" />
                             </StackPanel>
 
                             <!-- Work Wallpaper -->
@@ -200,9 +202,11 @@
                         <CheckBox Style="{StaticResource LuxuryCheckBox}" Margin="0,12,0,2"
                                   IsChecked="{Binding Config.ApplyCustomSystemIcons}"
                                   Content="Apply custom This PC &amp; Recycle Bin icons in Pink Mode (auto-restores original Windows icons in Work Mode)" />
-                        <TextBlock Text="Tip: leave Work Mode icons blank — PinkMode automatically restores your original Windows icons from the baseline backup."
-                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="22,0,0,4"
+                        <TextBlock Text="Tip: leave Work Mode icons blank — PinkMode automatically restores your original Windows &amp; shortcut icons from backup."
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="22,0,0,6"
                                    Visibility="{Binding Config.ApplyCustomSystemIcons, Converter={StaticResource BoolToVis}}" />
+                        <Button Style="{StaticResource GhostButton}" Content="Use Bundled Default Pink Icons (16 icons)"
+                                Command="{Binding UseDefaultPinkIconsCommand}" HorizontalAlignment="Left" Margin="22,0,0,6" Padding="12,5" FontSize="11.5" />
                         <Grid Visibility="{Binding Config.ApplyCustomSystemIcons, Converter={StaticResource BoolToVis}}" Margin="20,4,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="155" />
